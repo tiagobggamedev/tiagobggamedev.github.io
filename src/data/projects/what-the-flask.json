@@ -1,0 +1,34 @@
+{
+  "slug": "what-the-flask",
+  "title": "WHAT THE FLASK?!",
+  "year": 2025,
+  "tagline": "Wacky creations in pursuit of your masterpiece!",
+  "engine": "Unreal Engine",
+  "language": "Unreal Blueprints",
+  "genre": "Strategy",
+  "role": "Game Programmer & Designer",
+  "teamSize": "Team of 2",
+  "itchUrl": "https://gamedevtiago.itch.io/what-the-flask",
+  "githubUrl": "https://github.com/tiagobggamedev/WHATTHEFLASK",
+  "playableUrl": "https://gamedevtiago.itch.io/what-the-flask",
+  "videoUrl": null,
+  "coverImage": "https://img.itch.zone/aW1hZ2UvNDc5MTI2Ny8yODU3NzA3MC5wbmc=/original/OW4%2B3e.png",
+  "screenshots": [
+    "https://img.itch.zone/aW1nLzI4NTc0NjA1LnBuZw==/original/wF0vhv.png",
+    "https://img.itch.zone/aW1hZ2UvNDc5MTI2Ny8yODU3NzA3MC5wbmc=/original/OW4%2B3e.png"
+  ],
+  
+  "overview": "WHAT THE FLASK?! is a strategy game about wacky creations in pursuit of your masterpiece. You play as a sorcerer experimenting with different scriptures to craft the ultimate creation.",
+  "whatIBuilt": [
+    "Ritual and crafting system for combining scriptures and experimenting.",
+    "Creature AI using Behavior Trees, Blackboards, and custom tasks for elemental abilities, fleeing, and movement.",
+    "Creature stats, abilities, bottling, and collection/glossary systems.",
+    "Interaction system with hover highlights and inspection points.",
+    "Persistent save/load system, UI tab navigation, and spawn management."
+  ],
+  "codeHighlight": {
+    "title": "Main Game Loop",
+    "snippet": "On Game Start:\n  Load player progress\n  Spawn player in the world\n  Wait for scripture selection at the ritual area\n\nOn Ritual Complete:\n  Spawn the resulting creature\n  Activate creature AI\n\nOn Creature Captured / Defeated:\n  Store creature in a bottle\n  Unlock entry in the glossary"
+  },
+  "order": 1
+}

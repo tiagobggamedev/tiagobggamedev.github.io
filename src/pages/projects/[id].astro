@@ -1,0 +1,79 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import TagBubble from '../../components/ui/TagBubble.astro';
+import MediaGallery from '../../components/ui/MediaGallery.astro';
+import { withBase } from '../../utils/paths';
+import fs from 'node:fs';
+import path from 'node:path';
+
+export function getStaticPaths() {
+  const dir = path.resolve('./src/data/projects');
+  const files = fs.readdirSync(dir).filter(f => f.endsWith('.json'));
+  return files.map(f => {
+    const data = JSON.parse(fs.readFileSync(path.join(dir, f), 'utf-8'));
+    return { params: { id: data.slug }, props: { project: data } };
+  });
+}
+
+const { project } = Astro.props;
+const projectFiles = fs.readdirSync(path.resolve('./src/data/projects')).filter(f => f.endsWith('.json'));
+const total = projectFiles.length;
+const idx = String(project.order ?? 1).padStart(2, '0');
+const totalStr = String(total).padStart(2, '0');
+---
+<Layout title={`${project.title} — Tiago Gomes`}>
+  <a href={withBase('/')} class="font-mono text-xs uppercase tracking-widest text-[#9E9A90] hover:text-[#E5B429] transition mb-6 inline-block">← BACK TO WORK</a>
+
+  <header class="mb-8">
+    <p class="font-mono text-xs uppercase tracking-widest text-[#9E9A90] mb-2">{idx} / {totalStr}</p>
+    <h1 class="text-4xl md:text-6xl font-bold mb-4">{project.title}</h1>
+    <div class="flex flex-wrap gap-x-6 gap-y-2 text-sm font-mono text-[#9E9A90] py-3 mb-4">
+      {project.role && !String(project.role).startsWith('TODO') && <span>ROLE: {project.role}</span>}
+      {project.teamSize && !String(project.teamSize).startsWith('TODO') && <span>TEAM: {project.teamSize}</span>}
+      <span>YEAR: {project.year}</span>
+    </div>
+    <div class="flex flex-wrap gap-2 mb-6">
+      {project.engine && !String(project.engine).startsWith('TODO') && !/^TBD$/i.test(project.engine) && <TagBubble label={project.engine} variant="engine" />}
+      {project.language && !String(project.language).startsWith('TODO') && !/^TBD$/i.test(project.language) && <TagBubble label={project.language} variant="language" />}
+      {project.genre && <TagBubble label={project.genre} variant="genre" />}
+    </div>
+    <div class="flex gap-3">
+      {project.playableUrl && <a href={project.playableUrl} target="_blank" rel="noopener" class="px-5 py-2.5 bg-[#E5B429] text-[#111110] rounded-[2px] font-semibold text-sm hover:bg-[#F0C649] transition">Play on itch.io ↗</a>}
+      {project.githubUrl && <a href={project.githubUrl} target="_blank" rel="noopener" class="px-5 py-2.5 border border-[rgba(242,239,233,0.14)] text-[#F2EFE9] rounded-[2px] text-sm hover:border-[#E5B429] transition">Source Code ↗</a>}
+    </div>
+  </header>
+
+  <MediaGallery coverImage={project.coverImage} screenshots={project.screenshots} title={project.title} />
+
+  <article class="mt-10 max-w-3xl space-y-8">
+    <section>
+      <h2 class="text-xl font-bold mb-3"><span class="font-mono text-xs text-[#E5B429] mr-2">01 //</span>OVERVIEW</h2>
+      <p class="text-[#F2EFE9] leading-relaxed">{project.overview}</p>
+    </section>
+    <section>
+      <h2 class="text-xl font-bold mb-3"><span class="font-mono text-xs text-[#E5B429] mr-2">02 //</span>MY ROLE &amp; CONTRIBUTIONS</h2>
+      {project.whatIBuilt && project.whatIBuilt.length > 0 ? (
+        <ul class="list-disc list-inside space-y-1 text-[#F2EFE9]">
+          {project.whatIBuilt.map((b: string) => <li>{b}</li>)}
+        </ul>
+      ) : (
+        <ul class="list-disc list-inside space-y-1 text-[#F2EFE9]"><li>TODO: describe what you personally programmed</li></ul>
+      )}
+    </section>
+    {project.technicalNotes && project.technicalNotes.length > 0 && (
+      <section>
+        <h2 class="text-xl font-bold mb-3"><span class="font-mono text-xs text-[#E5B429] mr-2">03 //</span>TECHNICAL NOTES</h2>
+        <ul class="list-disc list-inside space-y-1 text-[#F2EFE9]">{project.technicalNotes.map((n: string) => <li>{n}</li>)}</ul>
+      </section>
+    )}
+    {project.codeHighlight && (
+      <section>
+        <h2 class="text-xl font-bold mb-3"><span class="font-mono text-xs text-[#E5B429] mr-2">04 //</span>{project.codeHighlight.title}</h2>
+        <div class="border-l-2 border-[#E5B429] bg-[#191917] rounded-[2px] overflow-hidden">
+          <pre class="p-4 overflow-x-auto font-mono text-sm"><code>{project.codeHighlight.snippet}</code></pre>
+        </div>
+        {project.codeHighlight.note && <p class="text-sm text-[#9E9A90] mt-2">{project.codeHighlight.note}</p>}
+      </section>
+    )}
+  </article>
+</Layout>

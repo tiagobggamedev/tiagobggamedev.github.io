@@ -1,16 +1,163 @@
 ---
+import Layout from "../layouts/Layout.astro";
+import TagBubble from "../components/ui/TagBubble.astro";
+import { site } from "../data/site";
+import { withBase } from "../utils/paths";
+
+const projectFiles = import.meta.glob("../data/projects/*.json", {
+  eager: true,
+});
+const projects = Object.values(projectFiles).map(
+  (mod: any) => mod.default ?? mod,
+);
+projects.sort(
+  (a: any, b: any) => (a.order ?? 999) - (b.order ?? 999) || b.year - a.year,
+);
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
-</html>
+<Layout title={`${site.name} — Game Developer`}>
+  <section class="py-14 md:py-20">
+    <div class="bg-[#E5B429] text-[#111110] px-8 py-14 md:px-14 md:py-20 rounded-[2px]">
+      <div class="grid md:grid-cols-2 gap-10 items-start">
+        <div>
+          <h1
+            class="text-5xl md:text-7xl font-bold tracking-tight mb-3"
+            style="letter-spacing:-0.03em"
+          >
+            {site.name}
+          </h1>
+          <p class="font-mono text-xs uppercase tracking-widest mb-4">
+            Games &amp; Multimedia Undergraduate
+          </p>
+        </div>
+        <div>
+          <p class="text-base md:text-lg leading-relaxed max-w-[44ch] mb-6">
+            I'm finishing my undergraduate degree in Games and Multimedia. I
+            enjoy working with Unity and Unreal Engine to build games, tools,
+            and interactive experiences.
+          </p>
+          <div class="flex flex-wrap gap-3">
+            <a
+              href={site.github}
+              target="_blank"
+              rel="noopener"
+              class="px-5 py-2.5 bg-[#111110] text-[#F2EFE9] rounded-[2px] font-semibold text-sm hover:bg-[#111110]/80 transition"
+            >
+              GitHub ↗
+            </a>
+            <a
+              href={site.itch}
+              target="_blank"
+              rel="noopener"
+              class="px-5 py-2.5 bg-[#111110] text-[#F2EFE9] rounded-[2px] font-semibold text-sm hover:bg-[#111110]/80 transition"
+            >
+              itch.io ↗
+            </a>
+            {site.email && (
+              <a
+                href={`mailto:${site.email}`}
+                class="px-5 py-2.5 bg-[#111110] text-[#F2EFE9] rounded-[2px] font-semibold text-sm hover:bg-[#111110]/80 transition"
+              >
+                Email ↗
+              </a>
+            )}
+            {site.linkedin && (
+              <a
+                href={site.linkedin}
+                target="_blank"
+                rel="noopener"
+                class="px-5 py-2.5 bg-[#111110] text-[#F2EFE9] rounded-[2px] font-semibold text-sm hover:bg-[#111110]/80 transition"
+              >
+                LinkedIn ↗
+              </a>
+            )}
+            {site.cvUrl && (
+              <a
+                href={site.cvUrl}
+                target="_blank"
+                rel="noopener"
+                class="px-5 py-2.5 bg-[#111110] text-[#F2EFE9] rounded-[2px] font-semibold text-sm hover:bg-[#111110]/80 transition"
+              >
+                Download CV ↗
+              </a>
+            )}
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-10">
+    <div>
+      {projects.map((p: any, i: number) => {
+        const imageFirst = i % 2 === 1;
+        return (
+          <article class="py-14 md:py-20">
+            <div
+              class={`grid md:grid-cols-2 gap-10 items-center ${imageFirst ? "md:[&>*:first-child]:order-2" : ""}`}
+            >
+              <div>
+                <p class="font-mono text-xs uppercase tracking-widest text-[#9E9A90] mb-3">
+                  {p.year}
+                </p>
+                <h2 class="text-3xl md:text-5xl font-bold mb-3">{p.title}</h2>
+                <p class="text-[#9E9A90] mb-4 max-w-[44ch]">{p.tagline}</p>
+                <div class="flex flex-wrap gap-2 mb-6">
+                  {p.engine &&
+                    !String(p.engine).startsWith("TODO") &&
+                    !/^TBD$/i.test(p.engine) && (
+                      <TagBubble label={p.engine} variant="engine" />
+                    )}
+                  {p.language &&
+                    !String(p.language).startsWith("TODO") &&
+                    !/^TBD$/i.test(p.language) && (
+                      <TagBubble label={p.language} variant="language" />
+                    )}
+                  {p.genre && <TagBubble label={p.genre} variant="genre" />}
+                </div>
+                <div class="flex flex-wrap items-center gap-3">
+                  <a
+                    href={withBase(`/projects/${p.slug}`)}
+                    class="px-5 py-2.5 bg-[#E5B429] text-[#111110] rounded-[2px] font-semibold text-sm hover:bg-[#F0C649] transition"
+                  >
+                    View Project →
+                  </a>
+                  {p.playableUrl && (
+                    <a
+                      href={p.playableUrl}
+                      target="_blank"
+                      rel="noopener"
+                      class="font-mono text-xs uppercase tracking-widest text-[#9E9A90] hover:text-[#E5B429] transition underline"
+                    >
+                      itch.io ↗
+                    </a>
+                  )}
+                  {p.githubUrl && (
+                    <a
+                      href={p.githubUrl}
+                      target="_blank"
+                      rel="noopener"
+                      class="font-mono text-xs uppercase tracking-widest text-[#9E9A90] hover:text-[#E5B429] transition underline"
+                    >
+                      GitHub ↗
+                    </a>
+                  )}
+                </div>
+              </div>
+              <a href={withBase(`/projects/${p.slug}`)} class="block">
+                <div class="aspect-video overflow-hidden rounded-[2px]">
+                  <img
+                    src={p.coverImage}
+                    alt={p.title}
+                    class="w-full h-full object-cover transition-transform duration-500 hover:scale-[1.02] motion-reduce:transition-none motion-reduce:hover:scale-100"
+                    loading="lazy"
+                  />
+                </div>
+              </a>
+            </div>
+          </article>
+        );
+      })}
+    </div>
+  </section>
+</Layout>

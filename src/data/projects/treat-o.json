@@ -1,0 +1,30 @@
+{
+  "slug": "treat-o",
+  "title": "Treat-O",
+  "year": 2024,
+  "tagline": "Explore a mansion in Treat-O, solving puzzles and facing challenges while trick-or-treating on a spooky adventure!",
+  "engine": "GB Studio",
+  "language": "Lua",
+  "genre": "Puzzle",
+  "role": "Game Programmer",
+  "teamSize": "Team of 2",
+  "itchUrl": "https://gamedevtiago.itch.io/treat-o",
+  "githubUrl": null,
+  "playableUrl": "https://gamedevtiago.itch.io/treat-o",
+  "videoUrl": null,
+  "coverImage": "https://img.itch.zone/aW1nLzE4ODU1NDU1LnBuZw==/original/%2BTZAUm.png",
+  "screenshots": [
+    "https://img.itch.zone/aW1hZ2UvMzE1NzA4Ni8xODg1NTg2OS5naWY=/original/fUZTdh.gif",
+    "https://img.itch.zone/aW1hZ2UvMzE1NzA4Ni8xODg1NjEwNC5naWY=/original/3py1tj.gif",
+    "https://img.itch.zone/aW1hZ2UvMzE1NzA4Ni8xODg1NjEwNS5naWY=/original/OnEYRH.gif",
+    "https://img.itch.zone/aW1hZ2UvMzE1NzA4Ni8xODg1NjEwNi5naWY=/original/YQbsZu.gif"
+  ],
+  "overview": "Treat-O is a spooky puzzle adventure where you explore a mansion while trick-or-treating, inspecting objects and paintings to uncover hidden numbers and crack a final code.",
+  "whatIBuilt": [
+    "Point-and-click interaction system for exploring rooms and examining objects and paintings.",
+    "Dialogue and inspection prompts revealing clues and lore when interacting with the environment.",
+    "Clue-hunting progression built around finding hidden numbers scattered throughout the mansion.",
+    "Final code puzzle that validates the collected numbers to complete the adventure."
+  ],
+  "order": 6
+}

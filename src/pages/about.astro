@@ -1,0 +1,84 @@
+---
+import Layout from "../layouts/Layout.astro";
+import TagBubble from "../components/ui/TagBubble.astro";
+import { site } from "../data/site";
+import { withBase } from "../utils/paths";
+---
+
+<Layout title={`About — ${site.name}`}>
+  <section class="py-8 max-w-3xl">
+    <p class="font-mono text-xs uppercase tracking-widest text-[#9E9A90] mb-2">
+      PROFILE
+    </p>
+    <h1 class="text-4xl md:text-5xl font-bold mb-4">{site.name}</h1>
+
+    <p class="text-[#F2EFE9] leading-relaxed mb-3">
+      I'm Tiago, a game programmer who builds games and gameplay systems. Most
+      of my work happens in Unreal Engine and GB Studio, from small prototypes
+      to jam games with accessibility in mind. I enjoy going from a rough idea
+      to something playable.
+    </p>
+
+    <div class="pt-6 mb-8">
+      <p class="font-mono text-xs uppercase tracking-widest text-[#9E9A90] mb-3">
+        SKILLS &amp; TOOLS
+      </p>
+      <div class="space-y-2 text-sm text-[#F2EFE9]">
+        <p>
+          <span class="font-mono text-[#9E9A90]">Engines</span> — Unity Engine,
+          Unreal Engine Blueprints
+        </p>
+        <p>
+          <span class="font-mono text-[#9E9A90]">Programming</span> — C#, Unreal
+          Blueprints.
+        </p>
+        <p>
+          <span class="font-mono text-[#9E9A90]">Focus</span> — gameplay
+          systems, AI (Behavior Trees/Blackboards), save/load, interaction,
+          prototyping
+        </p>
+      </div>
+    </div>
+
+    <div class="pt-6 mb-8">
+      <p class="font-mono text-xs uppercase tracking-widest text-[#9E9A90] mb-3">
+        WHAT I ENJOY BUILDING
+      </p>
+      <ul class="space-y-2 text-[#F2EFE9] leading-relaxed">
+        <li>Gameplay systems like crafting, inventories and progression.</li>
+        <li>AI behavior with Behavior Trees or State Trees.</li>
+        <li>Small, complete games with a clear loop.</li>
+      </ul>
+    </div>
+
+    <div class="pt-6">
+      <p class="font-mono text-xs uppercase tracking-widest text-[#9E9A90] mb-3">
+        CONTACT
+      </p>
+      <div class="flex flex-wrap gap-3">
+        <a
+          href={site.github}
+          target="_blank"
+          rel="noopener"
+          class="px-5 py-2.5 border border-[rgba(242,239,233,0.14)] text-[#F2EFE9] rounded-[2px] text-sm hover:border-[#E5B429] transition"
+        >
+          GitHub ↗
+        </a>
+        <a
+          href={site.itch}
+          target="_blank"
+          rel="noopener"
+          class="px-5 py-2.5 bg-[#E5B429] text-[#111110] rounded-[2px] font-semibold text-sm hover:bg-[#F0C649] transition"
+        >
+          itch.io ↗
+        </a>
+        <a
+          href={`mailto:${site.email}`}
+          class="px-5 py-2.5 border border-[rgba(242,239,233,0.14)] text-[#F2EFE9] rounded-[2px] text-sm hover:border-[#E5B429] transition"
+        >
+          Email
+        </a>
+      </div>
+    </div>
+  </section>
+</Layout>

@@ -1,0 +1,7 @@
+export function withBase(path: string): string {
+  if (!path || path.startsWith('http://') || path.startsWith('https://')) return path;
+  const base = import.meta.env.BASE_URL || '/';
+  const b = base.endsWith('/') ? base.slice(0, -1) : base;
+  const p = path.startsWith('/') ? path : '/' + path;
+  return `${b}${p}` || '/';
+}

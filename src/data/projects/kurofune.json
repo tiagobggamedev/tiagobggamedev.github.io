@@ -1,0 +1,35 @@
+{
+  "slug": "kurofune",
+  "title": "Kurofune",
+  "year": 2024,
+  "tagline": "Deliver the cargo as fast as you can!",
+  "engine": "Unity",
+  "language": "C#",
+  "genre": "Platformer",
+  "role": "Game Programmer",
+  "teamSize": "Solo",
+  "itchUrl": "https://gamedevtiago.itch.io/kurofune",
+  "githubUrl": null,
+  "playableUrl": "https://gamedevtiago.itch.io/kurofune",
+  "videoUrl": null,
+  "coverImage": "https://img.itch.zone/aW1hZ2UvMzcyNzA2OS8yMjE4MzcwNS5wbmc=/347x500/gatr%2BN.png",
+  "screenshots": [
+    "https://img.itch.zone/aW1hZ2UvMzcyNzA2OS8yMjE4MzcwMy5wbmc=/original/KWjZ5r.png",
+    "https://img.itch.zone/aW1hZ2UvMzcyNzA2OS8yMjE4MzcwNC5wbmc=/original/XH8Tug.png",
+    "https://img.itch.zone/aW1hZ2UvMzcyNzA2OS8yMjE4NTM0OS5naWY=/original/w7XQ3d.gif"
+  ],
+  "overview": "Kurofune is a fast-paced platformer inspired by the classic game Extreme Pamplona. You play as a 16th-century Portuguese sailor tasked with delivering cargo to the locals at a Japanese harbor as quickly as possible.",
+  "whatIBuilt": [
+    "Cargo selection system with 3 options, each carrying a different weight that affects player movement.",
+    "Three-lane parkour navigation designed for dodging obstacles and reaching the vendor with the cargo intact.",
+    "Dynamic hazards, including crowds and birds that appear periodically along the route.",
+    "Health system with 3 lives and a 3-minute timer per run.",
+    "Persistent scoreboard that saves previous runs and sorts them by high score in descending order."
+  ],
+  "codeHighlight": {
+    "title": "Main Game Loop",
+    "snippet": "On Run Start:\n  Choose 1 of 3 cargo options (affects movement speed/weight)\n  Spawn player with 3 lives and start the 3-minute timer\n\nDuring Run:\n  Switch lanes and parkour through the harbor\n  Dodge crowds and birds (hitting hazards costs a life)\n\nOn Vendor Reached / Timer or Lives Depleted:\n  Record run result and update the scoreboard\n  Sort scores in descending order",
+    "note": "High-level overview of the core gameplay flow, built with Unity and C#."
+  },
+  "order": 4
+}

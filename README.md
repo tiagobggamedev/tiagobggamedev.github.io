@@ -1,43 +1,24 @@
-# Astro Starter Kit: Minimal
+# Game Developer Portfolio
 
-```sh
-npm create astro@latest -- --template minimal
+Astro + Tailwind portfolio.
+
+## Local
+
+```bash
+npm install
+npm run dev
+npm run build
+npm run preview
 ```
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+## Update content
 
-## 🚀 Project Structure
+- Projects: `src/data/projects/*.json`
+- Personal info / CV: `src/data/site.ts`
+- Images: place under `public/` and reference with `/...` (helper `src/utils/paths.ts`).
 
-Inside of your Astro project, you'll see the following folders and files:
+## Deploy (GitHub Pages)
 
-```text
-/
-├── public/
-├── src/
-│   └── pages/
-│       └── index.astro
-└── package.json
-```
-
-Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a route based on its file name.
-
-There's nothing special about `src/components/`, but that's where we like to put any Astro/React/Vue/Svelte/Preact components.
-
-Any static assets, like images, can be placed in the `public/` directory.
-
-## 🧞 Commands
-
-All commands are run from the root of the project, from a terminal:
-
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
-
-## 👀 Want to learn more?
-
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+1. Push to `main`.
+2. Settings → Pages → Source: GitHub Actions.
+3. Workflow builds and deploys automatically.

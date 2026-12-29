@@ -1,0 +1,50 @@
+---
+interface Props { coverImage: string; screenshots: string[]; title: string; }
+const { coverImage, screenshots, title } = Astro.props;
+const list = [coverImage, ...(screenshots ?? [])].filter((v, i, a) => v && a.indexOf(v) === i);
+const n = list.length;
+---
+{n === 1 ? (
+  <div class="relative w-full aspect-video rounded-[2px] overflow-hidden bg-[#191917]">
+    <img src={coverImage} alt={title} class="w-full h-full object-cover" />
+  </div>
+) : (
+  <div class="media-gallery" data-screenshots={JSON.stringify(list)}>
+    <div class="relative w-full aspect-video rounded-[2px] overflow-hidden bg-[#191917]">
+      <img id="gallery-main" src={list[0]} alt={`${title} screenshot 1`} class="w-full h-full object-cover transition-opacity duration-300" />
+    </div>
+    <div class="flex items-center gap-3 mt-3">
+      <button id="gallery-prev" class="w-10 h-10 bg-[#111110]/85 border border-[rgba(242,239,233,0.14)] text-[#F2EFE9] rounded-[2px] flex items-center justify-center hover:border-[#E5B429] hover:text-[#E5B429] transition" aria-label="Previous">←</button>
+      <span class="font-mono text-xs text-[#9E9A90]"><span id="gallery-counter">1</span> / {n}</span>
+      <button id="gallery-next" class="w-10 h-10 bg-[#111110]/85 border border-[rgba(242,239,233,0.14)] text-[#F2EFE9] rounded-[2px] flex items-center justify-center hover:border-[#E5B429] hover:text-[#E5B429] transition" aria-label="Next">→</button>
+    </div>
+    <div class="flex gap-2 mt-3 overflow-x-auto pb-1">
+      {list.map((s, i) => (
+        <button class="gallery-thumb shrink-0 w-24 h-16 rounded-[2px] overflow-hidden border border-[rgba(242,239,233,0.14)] hover:border-[#E5B429] transition" data-index={i} aria-label={`View screenshot ${i + 1}`}>
+          <img src={s} alt={`${title} thumbnail ${i + 1}`} class="w-full h-full object-cover" />
+        </button>
+      ))}
+    </div>
+    <script>
+      const gallery = document.querySelector('.media-gallery');
+      const screenshots = JSON.parse(gallery?.dataset.screenshots || '[]');
+      const main = document.getElementById('gallery-main');
+      const counter = document.getElementById('gallery-counter');
+      const prev = document.getElementById('gallery-prev');
+      const next = document.getElementById('gallery-next');
+      const thumbs = document.querySelectorAll('.gallery-thumb');
+      let idx = 0;
+      function show(i) {
+        idx = (i + screenshots.length) % screenshots.length;
+        if (main) main.src = screenshots[idx];
+        if (counter) counter.textContent = String(idx + 1);
+        thumbs.forEach((t, j) => t.classList.toggle('border-[#E5B429]', j === idx));
+      }
+      prev?.addEventListener('click', () => show(idx - 1));
+      next?.addEventListener('click', () => show(idx + 1));
+      thumbs.forEach((t) => t.addEventListener('click', () => show(parseInt((t as HTMLElement).dataset.index || '0'))));
+      window.addEventListener('keydown', (e) => { if (e.key === 'ArrowLeft') show(idx - 1); if (e.key === 'ArrowRight') show(idx + 1); });
+      show(0);
+    </script>
+  </div>
+)}

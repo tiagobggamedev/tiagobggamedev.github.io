@@ -1,0 +1,16 @@
+---
+interface Props {
+  label: string;
+  variant?: 'engine' | 'language' | 'genre';
+}
+const { label, variant = 'genre' } = Astro.props;
+const styles: Record<string, string> = {
+  engine: 'border-[#E5B429]/55 text-[#E5B429]',
+  language: 'border-[rgba(242,239,233,0.14)] text-[#F2EFE9]',
+  genre: 'border-[rgba(242,239,233,0.14)] text-[#9E9A90] bg-[#191917]',
+};
+---
+<span class={`inline-flex items-center gap-1.5 px-2 py-0.5 text-[11px] font-mono uppercase tracking-wider border rounded-[2px] whitespace-nowrap ${styles[variant]}`}>
+  {variant === 'engine' && <span class="w-1 h-1 bg-[#E5B429]"></span>}
+  {label}
+</span>

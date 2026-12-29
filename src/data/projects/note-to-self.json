@@ -1,0 +1,33 @@
+{
+  "slug": "note-to-self",
+  "title": "NoteToSelf",
+  "year": 2026,
+  "tagline": "A survival experience where you leave notes for your future self.",
+  "engine": "Unreal Engine",
+  "language": "Unreal Blueprints",
+  "genre": "Survival",
+  "role": "Game Programmer",
+  "teamSize": "Solo Project",
+  "itchUrl": "https://gamedevtiago.itch.io/notetoself",
+  "githubUrl": null,
+  "playableUrl": "https://gamedevtiago.itch.io/notetoself",
+  "videoUrl": null,
+  "coverImage": "https://img.itch.zone/aW1nLzMzNDg4ODU4LnBuZw==/original/zJXaWf.png",
+  "screenshots": [
+    "https://img.itch.zone/aW1hZ2UvNTU0NzY2MS8zMzQ4ODk2MC5wbmc=/original/FNTeth.png",
+    "https://img.itch.zone/aW1hZ2UvNTU0NzY2MS8zMzQ4ODk2MS5wbmc=/original/ZLg4KL.png"
+  ],
+  "overview": "NoteToSelf is an early, rough survival prototype built around leaving notes for your future self. It focuses solely on the core mechanics, with the original goal of expanding it into a full experience featuring anomalies and deeper survival systems.",
+  "whatIBuilt": [
+    "Note system allowing players to write, save, and leave persistent notes in the world.",
+    "Inventory system for collecting and managing survival items.",
+    "Quest area with a teleport transition that returns the player to the home location.",
+    "Simple enemy AI with chase behavior and a game-over trigger upon catching the player.",
+    "Retro PSX-inspired visual style using custom materials and post-processing effects."
+  ],
+  "codeHighlight": {
+    "title": "Note System Flow",
+    "snippet": "On Player Interaction:\n  Capture the player's text input\n  Save the note data (text and world location)\n  Spawn the note object at the player's position"
+  },
+  "order": 3
+}

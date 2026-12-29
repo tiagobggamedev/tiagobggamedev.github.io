@@ -1,0 +1,29 @@
+---
+import '../styles/global.css';
+import { withBase } from '../utils/paths';
+interface Props { title: string; }
+const { title } = Astro.props;
+---
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{title}</title>
+  <meta name="description" content="Tiago Gomes — Games and Multimedia undergraduate working with Unity, Unreal Engine, game tools, and interactive experiences." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=DM+Sans:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+</head>
+<body class="bg-[#111110] text-[#F2EFE9] min-h-screen antialiased">
+  <header id="site-nav" class="sticky top-0 z-50 bg-[#111110]/90 border-b border-[rgba(242,239,233,0.14)] transition-colors">
+    <nav class="max-w-7xl mx-auto px-5 md:px-8 py-3 flex items-center justify-between">
+      <a href={withBase('/')} class="font-mono text-xs uppercase tracking-widest hover:text-[#E5B429] transition">Home</a>
+      <a href={withBase('/about')} class="font-mono text-xs uppercase tracking-widest text-[#9E9A90] hover:text-[#E5B429] transition">About</a>
+    </nav>
+  </header>
+  <main class="max-w-7xl mx-auto px-5 md:px-8 py-12">
+    <slot />
+  </main>
+</body>
+</html>

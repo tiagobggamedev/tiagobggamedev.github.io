@@ -1,0 +1,12 @@
+{
+  "skills": {
+    "audit-ai-design-slop": {
+      "commit": "5123588e9f24f60fd3cf577ae0b24768e2b2df7c",
+      "computedHash": "c3edc4e4541575ee35dfa93bbf3fa97bb1b6a8a7b1afe7366c755d840d93b9d4",
+      "skillPath": "skills/audit-ai-design-slop/SKILL.md",
+      "source": "valsecchi75/project-scaffolder",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}

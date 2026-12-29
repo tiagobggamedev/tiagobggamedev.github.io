@@ -1,0 +1,28 @@
+{
+  "slug": "stolen-christmas",
+  "title": "Stolen Christmas",
+  "year": 2026,
+  "tagline": "Steal the Christmas spirit from everyone and join Santa's naughty list.",
+  "engine": "Unreal Engine",
+  "language": "Unreal Blueprints",
+  "genre": "Action",
+  "role": "Game Programmer",
+  "teamSize": "Team of 3",
+  "itchUrl": "https://gamedevtiago.itch.io/stolenchristmas",
+  "githubUrl": "https://github.com/tiagobggamedev/NatalGameJam",
+  "playableUrl": "https://gamedevtiago.itch.io/stolenchristmas",
+  "videoUrl": null,
+  "coverImage": "https://img.itch.zone/aW1nLzM0MjE5MzkzLnBuZw==/original/AgbMyB.png",
+  "screenshots": [
+    "https://img.itch.zone/aW1hZ2UvNTY2MjI4NC8zNDIxOTE2OC5wbmc=/original/cmBSqL.png",
+    "https://img.itch.zone/aW1hZ2UvNTY2MjI4NC8zNDIxOTE2OS5wbmc=/original/AV6VIf.png",
+    "https://img.itch.zone/aW1hZ2UvNTY2MjI4NC8zNDIxOTE3MC5wbmc=/original/aP1rjj.png"
+  ],
+  "overview": "Stolen Christmas is an action game created for a Christmas game jam with accessibility in mind, where you steal the Christmas spirit from everyone and earn a spot on Santa's naughty list.",
+  "whatIBuilt": [
+    "Core action and Christmas spirit-stealing gameplay mechanics.",
+    "Accessibility features designed for the jam's requirements.",
+    "Game flow, interactions, and UI built with Blueprints."
+  ],
+  "order": 2
+}

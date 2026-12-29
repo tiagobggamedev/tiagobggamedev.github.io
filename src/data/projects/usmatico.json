@@ -1,0 +1,31 @@
+{
+  "slug": "usmatico",
+  "title": "UsMatico",
+  "year": 2024,
+  "tagline": "Search for duckys, embrace the unknown, and face a mind-altering twist!",
+  "engine": "GB Studio",
+  "language": "Lua",
+  "genre": "Puzzle",
+  "role": "Game Programmer",
+  "teamSize": "Team of 2",
+  "itchUrl": "https://gamedevtiago.itch.io/usmatico",
+  "githubUrl": null,
+  "playableUrl": "https://gamedevtiago.itch.io/usmatico",
+  "videoUrl": null,
+  "coverImage": "https://img.itch.zone/aW1nLzE5NDQyNzQ3LnBuZw==/original/VaPQDQ.png",
+  "screenshots": [
+    "https://img.itch.zone/aW1hZ2UvMzI1NTk2NC8xOTQ0MzMyMy5wbmc=/original/NZn0EM.png",
+    "https://img.itch.zone/aW1hZ2UvMzI1NTk2NC8xOTQ0MzMyNC5wbmc=/original/9UYZly.png",
+    "https://img.itch.zone/aW1hZ2UvMzI1NTk2NC8xOTQ0MzMyNi5wbmc=/original/fXUnzH.png",
+    "https://img.itch.zone/aW1hZ2UvMzI1NTk2NC8xOTQ0MzMyNy5wbmc=/original/jdj%2Bm4.png"
+  ],
+  "overview": "UsMatico is a dark, atmospheric puzzle game where you collect duckys to unlock new areas of the map, evade a looming threat, and uncover a mind-altering twist.",
+  "whatIBuilt": [
+    "Ducky collection and progression system that unlocks previously inaccessible areas of the map.",
+    "Box-pushing puzzle mechanics used to unblock paths and progress through rooms.",
+    "Air countdown timer in specific rooms that triggers a game over when it reaches zero.",
+    "Pursuer hazard that catches the player and ends the run on contact.",
+    "Dark, tense game flow built within GB Studio."
+  ],
+  "order": 5
+}
